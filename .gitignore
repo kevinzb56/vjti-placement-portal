@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+.vercel/
+.DS_Store
+NOTES.md
+
+.taste-skill/
+qa/
+# Template illustrations are not redistributable as standalone files.
+illos/

@@ -1,0 +1,24 @@
+import { useState } from 'react';
+import { drives } from '../data.js';
+import { stats, dateLabel, isOpen, pay } from '../lib/drives.js';
+
+type Drive = typeof drives[number];
+type Props = { entries: Drive[]; season: string; onSeason: (season: string) => void; onSelect: (drive: Drive) => void; onSearch: () => void };
+
+export default function PlacementDashboard({ entries, season, onSeason, onSelect, onSearch }: Props) {
+  const [view, setView] = useState('Overview');
+  const summary = stats(entries);
+  const kinds = ['Placement', 'Internship', 'PPO'];
+  const colors = ['var(--ttl-accent)', 'var(--ttl-gold)', 'var(--ttl-chart-c)'];
+  const list = view === 'Overview' ? entries.filter(isOpen).slice(0, 3) : entries.filter((d) => view === 'Internships' ? d.type === 'Internship' : d.status === 'Results out').slice(0, 4);
+  const statuses = ['Applications open', 'Interviews', 'Results out'];
+  return <div className="ttl-dash p-campus-dashboard">
+    <aside className="ttl-side"><div className="ttl-side-brand"><span className="p-mini-mark">VJTI</span><span>VJTI Placements</span></div><div className="ttl-side-label">Campus workspace</div>{['Overview', 'Internships', 'Results'].map((label) => <button type="button" key={label} className="ttl-side-item" data-on={view === label || undefined} onClick={() => setView(label)}><span className="p-nav-glyph" aria-hidden="true">{label === 'Overview' ? '▦' : label === 'Internships' ? '◷' : '✓'}</span>{label}</button>)}<div className="ttl-side-label">Opportunity types</div>{kinds.map((kind, i) => <a key={kind} className="ttl-side-acc" href={kind === 'Internship' ? '#internships' : '#explorer'}><i style={{ background: colors[i] }} /><span>{kind}</span><small>{entries.filter((d) => d.type === kind).length}</small></a>)}<button type="button" className="ttl-side-foot" onClick={onSearch}>⌕ Search companies <kbd>Ctrl K</kbd></button></aside>
+    <div className="ttl-main"><div className="ttl-crumbs"><span>Placements</span><span aria-hidden="true">/</span><b>Campus overview</b><span className="ttl-live p-static-live">Demo data</span></div><div className="p-dash-toolbar"><div className="p-dash-mobile-tabs" role="group" aria-label="Dashboard view">{['Overview', 'Internships', 'Results'].map((label) => <button key={label} type="button" aria-pressed={view === label} onClick={() => setView(label)}>{label}</button>)}</div><label>Season<select value={season} onChange={(e) => onSeason(e.target.value)}><option value="2027">2026–27</option><option value="2026">2025–26</option></select></label></div>
+      <div className="ttl-ov-head"><div><h2 className="ttl-h3">{view}</h2><div className="ttl-k">Placement &amp; PPO offers</div><div className="ttl-total">{summary.offers}</div><div className="ttl-delta"><span>{summary.open} open opportunities</span> in this sample season</div></div><div className="p-dash-median"><span>Median drive package</span><b>₹{summary.median ?? '—'}<small>LPA</small></b><p>Completed placement/PPO drives</p></div></div>
+      <div className="ttl-accs">{kinds.map((kind, i) => <a key={kind} href={kind === 'Internship' ? '#internships' : '#explorer'} className="ttl-acc"><span className="ttl-acc-top"><i style={{ background: colors[i] }} />{kind}</span><span className="ttl-acc-bal">{entries.filter((d) => d.type === kind).length} drives</span><span className="ttl-acc-kind">{kind === 'Placement' ? 'Graduate opportunities' : kind === 'Internship' ? 'Monthly stipends' : 'Pre-placement offers'}</span></a>)}</div>
+      <div className="ttl-recent"><div className="ttl-recent-head"><b>{view === 'Overview' ? 'Open opportunities' : view === 'Internships' ? 'Internship opportunities' : 'Published sample results'}</b><a className="ttl-link" href="#explorer">View all companies</a></div>{list.map((d) => <button type="button" className="ttl-recent-row p-dash-company" key={d.id} onClick={() => onSelect(d)}><span className="ttl-led-date">{d.deadline ? dateLabel(d.deadline) : 'Results'}</span><span className="ttl-recent-text">{d.company}<small>{d.role}</small></span><span className="ttl-led-amt">{pay(d)}</span></button>)}{!list.length && <p className="ttl-fine p-dash-empty">No records in this view for the selected demo season.</p>}</div>
+      <div className="ttl-break"><div className="ttl-break-head"><b>Drive status</b><span>All opportunity types · {entries.length} fictional records</span></div><div className="ttl-bar" aria-hidden="true">{statuses.map((status, i) => <span key={status} style={{ width: `${entries.filter((d) => d.status === status).length / Math.max(entries.length, 1) * 100}%`, background: colors[i] }} />)}</div><div className="ttl-legend">{statuses.map((status, i) => <span key={status}><i style={{ background: colors[i] }} />{status} · {entries.filter((d) => d.status === status).length}</span>)}</div></div>
+    </div>
+  </div>;
+}
