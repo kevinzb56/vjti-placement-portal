@@ -52,8 +52,4 @@ vite.config.ts                           React + TypeScript + Vite + Tailwind se
 
 GSAP is used by the supplied template. Its motion is scoped to the component and cleaned up on unmount; Lite Mode bypasses it. The old template theme is not imported or served.
 
-## Credits and next work
 
-Template source: Teal Treasury Landing by [Kedhareswer Naidu](https://kedhar.pages.dev), declared MIT in the supplied README. Author attribution and existing MIT license are retained.
-
-Next milestones: agree launch scope, connect verified notice data, implement secured maintainer access and human review, then add privacy filtering, deduplication and automated intake.
