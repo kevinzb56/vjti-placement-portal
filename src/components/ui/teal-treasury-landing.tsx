@@ -101,6 +101,8 @@ export interface TealTreasuryLandingProps {
   /** Wordmark in the nav, the dashboard and the footer. */
   dashboard?: React.ReactNode
   floatingCards?: React.ReactNode
+  /** Extra control in the sticky header, shown at every width. */
+  navAction?: React.ReactNode
   children?: React.ReactNode
   disableMotion?: boolean
   brand?: string
@@ -134,7 +136,7 @@ export interface TealTreasuryLandingProps {
   operating?: { title?: string; text?: string; link?: TtlLink } | null
   /** Wrap words in *asterisks* to set them in the accent. */
   resources?: { title?: string; items?: TtlResource[] } | null
-  footer?: { columns?: { title: string; links: TtlLink[] }[]; legal?: string } | null
+  footer?: { columns?: { title: string; links: TtlLink[] }[]; legal?: string; content?: React.ReactNode } | null
   palette?: TtlPaletteName | TtlPaletteInput
   /** Called when a transfer is confirmed. Return (or resolve to) `false`, or throw, to show an error. */
   onTransfer?: (transfer: TtlTransfer) => unknown
@@ -598,7 +600,7 @@ function Marked({ text, wordClass }: { text: string; wordClass?: string }) {
 
 /* ------------------------------------------------------------------ nav */
 
-function Nav({ brand, logo, nav, go, scrolled }: { brand: string; logo?: React.ReactNode; nav: TtlNav; go: (href?: string) => (e: React.MouseEvent) => void; scrolled: boolean }) {
+function Nav({ brand, logo, nav, go, scrolled, action }: { action?: React.ReactNode; brand: string; logo?: React.ReactNode; nav: TtlNav; go: (href?: string) => (e: React.MouseEvent) => void; scrolled: boolean }) {
   const [open, setOpen] = React.useState(false)
   const [sheet, setSheet] = React.useState(false)
   const boxRef = React.useRef(null as HTMLDivElement | null)
@@ -663,6 +665,7 @@ function Nav({ brand, logo, nav, go, scrolled }: { brand: string; logo?: React.R
           ))}
         </nav>
         <div className="ttl-nav-end">
+          {action}
           {nav.login ? (
             <a href={nav.login.href ?? "#"} className="ttl-nav-link ttl-hide-sm" onClick={close(nav.login.href)}>
               {nav.login.label}
@@ -1728,7 +1731,7 @@ function ResourceArt({ art, i, uid }: { art: TtlResourceArt; i: number; uid: str
 /* ------------------------------------------------------------------ the page */
 
 export default function TealTreasuryLanding({
-  dashboard, floatingCards, children, disableMotion = false,
+  dashboard, floatingCards, navAction, children, disableMotion = false,
   brand = "Vaultline",
   logo,
   nav = DEFAULT_NAV,
@@ -1967,7 +1970,7 @@ export default function TealTreasuryLanding({
       <style>{TTL_CSS}</style>
       <a className="p-skip" href="#main">Skip to content</a>
       <span ref={sentinelRef} className="ttl-sentinel" aria-hidden="true" />
-      {nav ? <Nav brand={brand} logo={logo} nav={nav} go={go} scrolled={scrolled} /> : null}
+      {nav ? <Nav brand={brand} logo={logo} nav={nav} go={go} scrolled={scrolled} action={navAction} /> : null}
 
       <main id="main" tabIndex={-1}>
       {/* hero */}
@@ -2144,7 +2147,9 @@ export default function TealTreasuryLanding({
       ) : null}
 
       </main>
-      {footer ? (
+      {footer?.content ? (
+        <footer className="ttl-foot">{footer.content}</footer>
+      ) : footer ? (
         <footer className="ttl-foot">
           <div className="ttl-wrap">
             <div className="ttl-foot-grid">
