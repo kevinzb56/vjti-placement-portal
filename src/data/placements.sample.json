@@ -1,0 +1,876 @@
+{
+ "sample": true,
+ "updated": "2026-12-10",
+ "k": 3,
+ "fte": {
+  "offers": 274,
+  "known": 274,
+  "median": 11.0,
+  "average": 13.93,
+  "highest": 34.0
+ },
+ "internship": {
+  "offers": 170,
+  "known": 170,
+  "median": 25000.0,
+  "average": 33970.59,
+  "highest": 70000.0
+ },
+ "payBands": [
+  {
+   "label": "Under 8",
+   "count": 73
+  },
+  {
+   "label": "8–10",
+   "count": 20
+  },
+  {
+   "label": "10–12",
+   "count": 68
+  },
+  {
+   "label": "12–15",
+   "count": 19
+  },
+  {
+   "label": "15–20",
+   "count": 44
+  },
+  {
+   "label": "20–30",
+   "count": 21
+  },
+  {
+   "label": "30+",
+   "count": 29
+  }
+ ],
+ "stipendBands": [
+  {
+   "label": "Under 20k",
+   "count": 45
+  },
+  {
+   "label": "20–30k",
+   "count": 43
+  },
+  {
+   "label": "30–40k",
+   "count": 29
+  },
+  {
+   "label": "40–60k",
+   "count": 28
+  },
+  {
+   "label": "60k+",
+   "count": 25
+  }
+ ],
+ "branches": [
+  {
+   "name": "CS",
+   "offers": 28,
+   "known": 28,
+   "median": 11.0,
+   "average": 14.12,
+   "internships": 24,
+   "recruiters": [
+    {
+     "name": "Sample Company 19",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 11",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 05",
+     "offers": 4
+    },
+    {
+     "name": "Sample Company 24",
+     "offers": 3
+    },
+    {
+     "name": "Sample Company 07",
+     "offers": 3
+    },
+    {
+     "name": "Sample Company 26",
+     "offers": 3
+    }
+   ]
+  },
+  {
+   "name": "IT",
+   "offers": 44,
+   "known": 44,
+   "median": 11.0,
+   "average": 13.82,
+   "internships": 23,
+   "recruiters": [
+    {
+     "name": "Sample Company 19",
+     "offers": 8
+    },
+    {
+     "name": "Sample Company 29",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 14",
+     "offers": 4
+    },
+    {
+     "name": "Sample Company 08",
+     "offers": 4
+    },
+    {
+     "name": "Sample Company 26",
+     "offers": 4
+    },
+    {
+     "name": "Sample Company 15",
+     "offers": 4
+    }
+   ]
+  },
+  {
+   "name": "EXTC",
+   "offers": 43,
+   "known": 43,
+   "median": 16.0,
+   "average": 16.85,
+   "internships": 14,
+   "recruiters": [
+    {
+     "name": "Sample Company 23",
+     "offers": 14
+    },
+    {
+     "name": "Sample Company 05",
+     "offers": 6
+    },
+    {
+     "name": "Sample Company 20",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 18",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 25",
+     "offers": 3
+    },
+    {
+     "name": "Sample Company 04",
+     "offers": 3
+    }
+   ]
+  },
+  {
+   "name": "Electronics",
+   "offers": 14,
+   "known": 14,
+   "median": 11.0,
+   "average": 10.0,
+   "internships": 16,
+   "recruiters": [
+    {
+     "name": "Sample Company 20",
+     "offers": 6
+    },
+    {
+     "name": "Sample Company 17",
+     "offers": 4
+    }
+   ]
+  },
+  {
+   "name": "Electrical",
+   "offers": 26,
+   "known": 26,
+   "median": 11.0,
+   "average": 15.52,
+   "internships": 15,
+   "recruiters": [
+    {
+     "name": "Sample Company 15",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 03",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 23",
+     "offers": 4
+    },
+    {
+     "name": "Sample Company 02",
+     "offers": 4
+    },
+    {
+     "name": "Sample Company 21",
+     "offers": 3
+    }
+   ]
+  },
+  {
+   "name": "Mechanical",
+   "offers": 25,
+   "known": 25,
+   "median": 11.0,
+   "average": 13.36,
+   "internships": 10,
+   "recruiters": [
+    {
+     "name": "Sample Company 09",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 20",
+     "offers": 4
+    },
+    {
+     "name": "Sample Company 29",
+     "offers": 4
+    },
+    {
+     "name": "Sample Company 23",
+     "offers": 3
+    },
+    {
+     "name": "Sample Company 15",
+     "offers": 3
+    },
+    {
+     "name": "Sample Company 03",
+     "offers": 3
+    }
+   ]
+  },
+  {
+   "name": "Production",
+   "offers": 28,
+   "known": 28,
+   "median": 12.0,
+   "average": 14.39,
+   "internships": 28,
+   "recruiters": [
+    {
+     "name": "Sample Company 29",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 11",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 13",
+     "offers": 4
+    },
+    {
+     "name": "Sample Company 12",
+     "offers": 4
+    },
+    {
+     "name": "Sample Company 04",
+     "offers": 4
+    },
+    {
+     "name": "Sample Company 18",
+     "offers": 3
+    }
+   ]
+  },
+  {
+   "name": "Civil",
+   "offers": 44,
+   "known": 44,
+   "median": 11.0,
+   "average": 12.32,
+   "internships": 15,
+   "recruiters": [
+    {
+     "name": "Sample Company 29",
+     "offers": 7
+    },
+    {
+     "name": "Sample Company 22",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 12",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 10",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 27",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 20",
+     "offers": 5
+    }
+   ]
+  },
+  {
+   "name": "Textile",
+   "offers": 22,
+   "known": 22,
+   "median": 9.0,
+   "average": 12.14,
+   "internships": 25,
+   "recruiters": [
+    {
+     "name": "Sample Company 04",
+     "offers": 8
+    },
+    {
+     "name": "Sample Company 05",
+     "offers": 5
+    },
+    {
+     "name": "Sample Company 02",
+     "offers": 3
+    },
+    {
+     "name": "Sample Company 29",
+     "offers": 3
+    }
+   ]
+  }
+ ],
+ "timeline": {
+  "points": [
+   {
+    "label": "Jul",
+    "count": 46
+   },
+   {
+    "label": "Aug",
+    "count": 52
+   },
+   {
+    "label": "Sep",
+    "count": 46
+   },
+   {
+    "label": "Oct",
+    "count": 51
+   },
+   {
+    "label": "Nov",
+    "count": 40
+   },
+   {
+    "label": "Dec",
+    "count": 39
+   }
+  ],
+  "undated": 0
+ },
+ "routes": [
+  {
+   "label": "On campus",
+   "count": 84
+  },
+  {
+   "label": "Pre-placement offer",
+   "count": 95
+  },
+  {
+   "label": "Off campus or not recorded",
+   "count": 95
+  }
+ ],
+ "companies": [
+  {
+   "name": "Sample Company 01",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 6,
+   "many": false,
+   "stipend": null,
+   "offers": null
+  },
+  {
+   "name": "Sample Company 02",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": null,
+   "many": false,
+   "stipend": null,
+   "offers": 7
+  },
+  {
+   "name": "Sample Company 03",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": null,
+   "many": false,
+   "stipend": null,
+   "offers": 10
+  },
+  {
+   "name": "Sample Company 04",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": null,
+   "many": false,
+   "stipend": null,
+   "offers": 15
+  },
+  {
+   "name": "Sample Company 05",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 18,
+   "many": false,
+   "stipend": null,
+   "offers": 15
+  },
+  {
+   "name": "Sample Company 06",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 6,
+   "many": false,
+   "stipend": null,
+   "offers": 5
+  },
+  {
+   "name": "Sample Company 07",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 24,
+   "many": false,
+   "stipend": null,
+   "offers": 6
+  },
+  {
+   "name": "Sample Company 08",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 6,
+   "many": false,
+   "stipend": null,
+   "offers": 4
+  },
+  {
+   "name": "Sample Company 09",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 6,
+   "many": false,
+   "stipend": null,
+   "offers": 9
+  },
+  {
+   "name": "Sample Company 10",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 9,
+   "many": false,
+   "stipend": null,
+   "offers": 5
+  },
+  {
+   "name": "Sample Company 11",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 9,
+   "many": false,
+   "stipend": null,
+   "offers": 12
+  },
+  {
+   "name": "Sample Company 12",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 24,
+   "many": false,
+   "stipend": null,
+   "offers": 9
+  },
+  {
+   "name": "Sample Company 13",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 6,
+   "many": false,
+   "stipend": null,
+   "offers": 7
+  },
+  {
+   "name": "Sample Company 14",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": null,
+   "many": false,
+   "stipend": null,
+   "offers": 6
+  },
+  {
+   "name": "Sample Company 15",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": null,
+   "many": false,
+   "stipend": null,
+   "offers": 16
+  },
+  {
+   "name": "Sample Company 16",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 12,
+   "many": false,
+   "stipend": null,
+   "offers": null
+  },
+  {
+   "name": "Sample Company 17",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 9,
+   "many": false,
+   "stipend": null,
+   "offers": 9
+  },
+  {
+   "name": "Sample Company 18",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": null,
+   "many": false,
+   "stipend": null,
+   "offers": 15
+  },
+  {
+   "name": "Sample Company 19",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 12,
+   "many": false,
+   "stipend": null,
+   "offers": 14
+  },
+  {
+   "name": "Sample Company 20",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 24,
+   "many": false,
+   "stipend": null,
+   "offers": 22
+  },
+  {
+   "name": "Sample Company 21",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": null,
+   "many": false,
+   "stipend": null,
+   "offers": 3
+  },
+  {
+   "name": "Sample Company 22",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 18,
+   "many": false,
+   "stipend": null,
+   "offers": 8
+  },
+  {
+   "name": "Sample Company 23",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": null,
+   "many": false,
+   "stipend": null,
+   "offers": 24
+  },
+  {
+   "name": "Sample Company 24",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 6,
+   "many": false,
+   "stipend": null,
+   "offers": 3
+  },
+  {
+   "name": "Sample Company 25",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 6,
+   "many": false,
+   "stipend": null,
+   "offers": 7
+  },
+  {
+   "name": "Sample Company 26",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 6,
+   "many": false,
+   "stipend": null,
+   "offers": 8
+  },
+  {
+   "name": "Sample Company 27",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 12,
+   "many": false,
+   "stipend": null,
+   "offers": 7
+  },
+  {
+   "name": "Sample Company 28",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 24,
+   "many": false,
+   "stipend": null,
+   "offers": null
+  },
+  {
+   "name": "Sample Company 29",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 24,
+   "many": false,
+   "stipend": null,
+   "offers": 24
+  },
+  {
+   "name": "Sample Company 30",
+   "roles": [
+    "Graduate Engineer"
+   ],
+   "places": [
+    "Mumbai"
+   ],
+   "from": [
+    "Offers sheet"
+   ],
+   "ctc": 9,
+   "many": false,
+   "stipend": null,
+   "offers": null
+  }
+ ]
+}

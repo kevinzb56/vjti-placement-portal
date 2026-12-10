@@ -9,3 +9,7 @@ NOTES.md
 qa/
 # Template illustrations are not redistributable as standalone files.
 illos/
+
+# Real placement data and private previews: never commit
+src/data/*.local.json
+design-options/

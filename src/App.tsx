@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import TealTreasuryLanding from './components/ui/teal-treasury-landing';
 import PlacementDashboard from './components/PlacementDashboard';
+import SiteFooter, { FOOTER_TITLES, FooterTopicBody, type FooterTopic } from './components/SiteFooter';
 import { branches, drives, demoDate, sampleDraft } from './data.js';
 import { bySeason, filterDrives, eligibleDrives, stats, pay, fullDateLabel, isOpen } from './lib/drives.js';
 
@@ -13,7 +14,7 @@ function Heading({ label, title, children }: { label: string; title: string; chi
 
 function Modal({ title, id, children, onClose, wide = false }: { title: string; id: string; children: ReactNode; onClose: () => void; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => { const dialog = ref.current!; dialog.showModal(); return () => dialog.close(); }, []);
+  useEffect(() => { const dialog = ref.current!; dialog.showModal(); dialog.querySelector<HTMLElement>('input[type="search"]')?.focus(); return () => dialog.close(); }, []);
   return <dialog className={`p-modal ${wide ? 'p-modal-wide' : ''}`} ref={ref} aria-labelledby={id} onCancel={(e) => { e.preventDefault(); onClose(); }} onClick={(e) => {
     if (e.target !== e.currentTarget) return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -32,6 +33,7 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState('');
   const [reviewOpen, setReviewOpen] = useState(false);
+  const [topic, setTopic] = useState<FooterTopic | null>(null);
   const [lite, setLite] = useState(() => { try { return localStorage.getItem('vjti-lite') === 'true'; } catch { return false; } });
   const [profile, setProfile] = useState<{ branch: string; cgpa: number; backlogs: number } | null>(null);
   const entries = bySeason(drives, season) as Drive[];
@@ -46,11 +48,11 @@ export default function App() {
   useEffect(() => { try { localStorage.setItem('vjti-lite', String(lite)); } catch {} }, [lite]);
   useEffect(() => {
     const handle = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!selected && !reviewOpen) { setSearchOpen(true); } }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!selected && !reviewOpen && !topic) { setSearchOpen(true); } }
     };
     window.addEventListener('keydown', handle);
     return () => window.removeEventListener('keydown', handle);
-  }, [selected, reviewOpen]);
+  }, [selected, reviewOpen, topic]);
 
 
   const company = (drive: Drive) => <button type="button" className="p-company-link" onClick={() => setSelected(drive)}>{drive.company}</button>;
@@ -63,11 +65,12 @@ export default function App() {
       { label: 'Season insights', text: 'Explore the sample hiring data.', href: '#analytics' },
     ], links: [{ label: "What's next", href: '#upcoming' }, { label: 'Data desk', href: '#data-desk' }], cta: { label: 'Check eligibility', href: '#eligibility' } }}
     hero={{ title: 'VJTI placements,\n*one shared view.*', text: 'Companies, internships and your next deadline. Explore opportunities across your campus, together.', primary: { label: 'Explore companies', href: '#explorer' }, secondary: { label: 'See upcoming drives', href: '#upcoming' } }}
-    dashboard={<PlacementDashboard entries={entries} season={season} onSeason={setSeason} onSelect={setSelected} onSearch={openSearch} />}
-    floatingCards={<><div className="ttl-float"><div className="ttl-float-in p-floating-card"><span>Next application · Demo</span><b>{upcoming[0]?.company ?? 'No upcoming deadlines'}</b><p>{upcoming[0] ? fullDateLabel(upcoming[0].deadline) : 'Choose the active demo season.'}</p><a href="#upcoming">See the timeline</a></div></div><div className="ttl-float ttl-float-2"><div className="ttl-float-in p-floating-card p-floating-light"><span>Internship watch</span><b>{entries.filter(d => d.type === 'Internship').length} sample opportunities</b><p>Find a role. Build your experience.</p><a href="#internships">Explore internships</a></div></div></>}
+    dashboard={<PlacementDashboard upcoming={upcoming} total={entries.length} season={season} onSeason={setSeason} onSelect={setSelected} onSearch={openSearch} />}
+    floatingCards={<></>}
+    navAction={<button type="button" className="p-nav-find" onClick={openSearch} aria-label="Search companies"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg></button>}
     benefits={{ label: 'Campus overview', text: 'A clearer picture of *your placement season.* Find the right role, check the requirements, and keep the next date in sight.', stats: [{ value: summary.companies, label: 'Companies in the sample' }, { value: summary.offers, label: 'Placement & PPO offers' }, { value: summary.median ?? 0, prefix: '₹', suffix: ' LPA', label: 'Median completed-drive package' }] }}
     features={null} coverage={null} pricing={null} faq={null} cta={null} operating={null} resources={null}
-    footer={{ columns: [{ title: 'Opportunities', links: [{ label: 'Companies', href: '#explorer' }, { label: 'Upcoming drives', href: '#upcoming' }, { label: 'Internships & PPOs', href: '#internships' }] }, { title: 'Your season', links: [{ label: 'Insights', href: '#analytics' }, { label: 'Eligibility', href: '#eligibility' }, { label: 'Data desk', href: '#data-desk' }] }], legal: '' }}>
+    footer={{ content: <SiteFooter onOpen={setTopic} /> }}>
     <div className="p-workspace-controls sh-wi" data-ttl-rise><span className="p-demo-pill">Student project · Fictional demo data</span><div><button type="button" className="p-quiet-button" aria-pressed={lite} onClick={() => setLite(!lite)}>Lite mode {lite ? 'on' : 'off'}</button><button type="button" className="sh-btn sh-btn-s" onClick={openSearch}>Search companies <kbd>Ctrl K</kbd></button></div></div>
       <section className="p-section sh-band" id="explorer" data-sec="explorer"><div className="sh-wi wrap"><Heading label="Company explorer" title="Your next opportunity, a little closer.">Search this season's drives by company, role, branch and requirements.</Heading><form className="p-filters" data-ttl-rise onSubmit={(e) => e.preventDefault()} role="search" aria-label="Filter company drives"><label className="p-search-field">Company or role<input type="search" placeholder="Search companies or roles…" value={query} onChange={(e) => setQuery(e.target.value)} /></label><label>Branch<select value={branch} onChange={(e) => setBranch(e.target.value)}><option value="">All branches</option>{branches.map((b) => <option key={b}>{b}</option>)}</select></label><label>Opportunity<select value={type} onChange={(e) => setType(e.target.value)}><option value="">All types</option>{['Placement', 'Internship', 'PPO'].map((t) => <option key={t}>{t}</option>)}</select></label><label>Status<select value={status} onChange={(e) => setStatus(e.target.value)}><option value="">All statuses</option>{['Applications open', 'Interviews', 'Results out'].map((s) => <option key={s}>{s}</option>)}</select></label></form><div className="p-results-bar" data-ttl-rise><span aria-live="polite">{filtered.length} opportunities · Demo data</span><button type="button" onClick={() => { setQuery(''); setBranch(''); setType(''); setStatus(''); }}>Clear filters</button></div>{filtered.length ? <div className="p-table-wrap" data-ttl-rise role="region" aria-label="Company drives; scroll horizontally on small screens" tabIndex={0}><table><caption className="p-sr-only">Fictional company drives for the selected season</caption><thead><tr><th scope="col">Company / role</th><th scope="col">Type</th><th scope="col">Compensation</th><th scope="col">Eligibility</th><th scope="col">Status</th></tr></thead><tbody>{filtered.map((d) => <tr key={d.id}><td><div className="p-company-cell"><CompanyIcon drive={d} /><div>{company(d)}<span className="p-role">{d.role}</span></div></div></td><td data-label="Type">{d.type}</td><td className="p-pay" data-label="Compensation">{pay(d)}</td><td data-label="Eligibility"><span>{d.cgpa}+ CGPA<span className="p-role">{d.branches.join(', ')}</span></span></td><td data-label="Status"><Badge drive={d} /></td></tr>)}</tbody></table></div> : <div className="p-empty" data-ttl-rise><h3>No matching opportunities.</h3><p>Try another branch or clear the filters.</p></div>}</div></section>
       <section className="p-section" id="upcoming" data-sec="upcoming"><div className="sh-wi wrap"><Heading label="What's next" title="The dates that matter.">Applications and interviews ahead. Demo dates are anchored to 6 December 2026; times are IST.</Heading><div className="p-timeline">{upcoming.length ? upcoming.map((d) => <article className="p-timeline-row" data-ttl-rise key={d.id}><div className="p-date"><b>{new Intl.DateTimeFormat('en-IN', { day: '2-digit', timeZone: 'Asia/Kolkata' }).format(new Date(d.deadline))}</b><span>{new Intl.DateTimeFormat('en-IN', { month: 'short', timeZone: 'Asia/Kolkata' }).format(new Date(d.deadline))}</span></div><div className="p-event-body">{company(d)}<p>{d.role}</p><span>{isOpen(d) ? 'Application deadline' : 'Interview date'}</span></div><div className="p-event-time"><span>{fullDateLabel(d.deadline)}</span><Badge drive={d} /></div></article>) : <div className="p-empty">No upcoming dates in this demo season. Switch to 2026–27 for the active timeline.</div>}</div><p className="p-data-note">Historical company calendars will need verified notices from previous seasons.</p></div></section>
@@ -78,5 +81,6 @@ export default function App() {
     {selected && <Modal id="company-title" title={selected.company} onClose={() => setSelected(null)}><div className="p-detail-hero"><CompanyIcon drive={selected} /><p>{selected.role}</p><Badge drive={selected} /><b>{pay(selected)}</b></div><dl className="p-detail-list">{[['Opportunity', selected.type], ['Season', selected.season], ['Eligible branches', selected.branches.join(', ')], ['Minimum CGPA', `${selected.cgpa} / 10`], ['Maximum active backlogs', selected.maxBacklogs], [isOpen(selected) ? 'Application deadline' : selected.status === 'Interviews' ? 'Interview date' : 'Upcoming date', fullDateLabel(selected.deadline)], [selected.type === 'Internship' ? 'Sample selections' : 'Sample offers', selected.offers || (selected.status === 'Results out' ? 0 : 'Awaiting results')]].map(([label, value]) => <div key={String(label)}><dt>{label}</dt><dd>{value}</dd></div>)}</dl><p className="p-data-note">Fictional demo opportunity. Official application links will require verified notice sources.</p></Modal>}
     {searchOpen && <Modal id="search-title" title="Search opportunities" onClose={() => setSearchOpen(false)} wide><label className="p-global-search">Company or role<input autoFocus type="search" value={search} placeholder="Search this season…" onChange={(e) => setSearch(e.target.value)} /></label><div className="p-search-results" aria-live="polite">{filterDrives(entries, { query: search }).map((d: Drive) => <button type="button" className="p-search-result" key={d.id} onClick={() => { setSearchOpen(false); setSelected(d); }}><CompanyIcon drive={d} /><span><b>{d.company}</b><small>{d.role}</small></span><span>{pay(d)}</span></button>)}{!filterDrives(entries, { query: search }).length && <p className="p-empty">No matching companies or roles.</p>}</div></Modal>}
     {reviewOpen && <Modal id="review-title" title="Review a structured notice" onClose={() => setReviewOpen(false)} wide><p>This pre-written sample shows the draft structure. Nothing has been uploaded, extracted or published.</p><pre>{JSON.stringify(sampleDraft, null, 2)}</pre><button type="button" className="sh-btn sh-btn-p" onClick={() => setReviewOpen(false)}>Finish preview</button></Modal>}
+    {topic && <Modal id="topic-title" title={FOOTER_TITLES[topic]} onClose={() => setTopic(null)}><FooterTopicBody topic={topic} /></Modal>}
   </TealTreasuryLanding>;
 }
