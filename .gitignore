@@ -13,3 +13,7 @@ illos/
 # Real placement data and private previews: never commit
 src/data/*.local.json
 design-options/
+files/*.csv
+files/*.pdf
+/superset/
+tmp/
