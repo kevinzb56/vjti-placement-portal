@@ -1,0 +1,16 @@
+{
+ "summer": {
+  "batch": 2028, "total": 14, "median": 40000, "highest": 90000,
+  "branches": [{ "name": "CS", "count": 6 }, { "name": "IT", "count": 5 }, { "name": "EXTC", "count": 3 }],
+  "companies": [
+   { "name": "Sample Alpha", "stipend": 90000, "month": "August", "branches": ["CS", "IT"], "interns": 6 },
+   { "name": "Sample Beta", "stipend": 40000, "month": "September", "branches": ["EXTC"], "interns": 8 }
+  ]
+ },
+ "criteria": [
+  { "company": "Sample Alpha", "role": "Intern", "type": "Internship", "cgpa": 7, "tenth": 60, "twelfth": 60, "backlogs": 0 },
+  { "company": "Sample Beta", "role": "Trainee", "type": "Placement", "cgpa": 8, "backlogs": 0 },
+  { "company": "Sample Gamma", "role": "Trainee", "type": "Placement", "backlogs": 0 }
+ ],
+ "rates": [{ "name": "CS", "strength": 80, "placed": 48, "interns": 40 }, { "name": "IT", "strength": 80, "placed": 36, "interns": 28 }]
+}

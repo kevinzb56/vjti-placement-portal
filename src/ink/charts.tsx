@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { data, lpa, rupees, type Band } from './data';
+import Logo from './Logo';
 
 /* Pay distribution: one series, so one colour. Bars keep their DOM nodes and
    re-scale when the view changes, which is what makes the switch animate. */
@@ -72,7 +73,7 @@ export function BranchChart() {
       </dl>
       <h4>Hired the most</h4>
       {branch.recruiters.length
-        ? <ul>{branch.recruiters.map((r) => <li key={r.name}><span>{r.name}</span><b>{r.offers}</b></li>)}</ul>
+        ? <ul>{branch.recruiters.map((r) => <li key={r.name}><Logo name={r.name} /><span>{r.name}</span><b>{r.offers}</b></li>)}</ul>
         : <p className="ik-note">No company made {data.k} or more offers here.</p>}
       <p className="ik-note">Package figures use the {branch.known} offers that list one.</p>
     </aside>

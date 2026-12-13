@@ -59,6 +59,61 @@ def months(rows):
     out = [m for m in out if m[1] >= K]
     return {"points": [{"label": l, "count": n} for l, n in out], "undated": total(rows) - sum(n for _, n in out)}
 
+def fill_pay(companies, path):
+    """Adds sourced pay figures to companies that have none. Never replaces a known figure."""
+    if not os.path.exists(path): return
+    found = {r["company"]: r for r in csv.DictReader(open(path, encoding="utf-8-sig"))}
+    added = collections.Counter()
+    for c in companies:
+        r = found.get(c["name"], {})
+        for key, col, label in (("ctc", "ctc_lpa", "CTC: Screenshot"), ("stipend", "stipend_per_month", "stipend: Screenshot")):
+            if c[key] is None and num(r.get(col)) and label in r["where_you_found_it"]:
+                c[key] = round(num(r[col]), 2); added[key] += 1
+    print("filled from", os.path.basename(path), dict(added))
+
+def correct_pay(companies, path):
+    """Figures confirmed by hand. These replace whatever the other sources say."""
+    if not os.path.exists(path): return
+    fixes = json.load(open(path))
+    for c in companies:
+        for key, value in fixes.pop(c["name"], {}).items():
+            c[key] = value
+            if key == "ctc": c["many"] = False
+    if fixes: print("corrections for unknown companies:", ", ".join(fixes))
+
+def fill_from_record(companies, fte, intern, aliases, path, confirmed):
+    """Adds the batch record: figures we lacked, companies we had not seen and higher figures for the same company
+    (roles and upgrades differ, so both are true and the company shows "up to"). Hand-confirmed figures are left alone.
+    An offer is filled only when it has no figure and the record has a single one for that company."""
+    if not os.path.exists(path): return
+    found = json.load(open(path))
+    names = {c["name"] for c in companies}
+    for name in sorted((set(found["ctc"]) | set(found["stipend"])) - names):
+        companies.append({"name": name, "roles": [], "places": [], "from": ["Offers sheet"], "ctc": None, "many": False, "stipend": None})
+    added = collections.Counter()
+    for c in companies:
+        for key in ("ctc", "stipend"):
+            values = found[key].get(c["name"])
+            if not values or key in confirmed.get(c["name"], {}):
+                continue
+            seen = values + ([c[key]] if c[key] is not None else [])
+            if key == "ctc" and max(seen) - min(seen) > 0.1: c["many"] = True
+            if c[key] is None or max(values) > c[key]:
+                added["new " + key if c[key] is None else "raised " + key] += 1
+                c[key] = max(values)
+    for rows, key, col in ((fte, "ctc", "ctc_lpa"), (intern, "stipend", "stipend_pm")):
+        for r in rows:
+            values = found[key].get(aliases.get(r["company"], r["company"]))
+            if not num(r[col]) and values and len(values) == 1:
+                r[col] = str(values[0]); added["offer " + key] += int(r["offers"])
+    print("filled from", os.path.basename(path), dict(added))
+
+CITY = {"Bangalore": "Bengaluru", "Banglore": "Bengaluru"}
+
+def tidy_places(companies):
+    for c in companies:
+        c["places"] = list(dict.fromkeys(CITY.get(p, p) for p in c["places"]))
+
 def build(fte, intern, companies, aliases, sample):
     canon = lambda n: aliases.get(n, n)
     by_branch = []
@@ -77,7 +132,7 @@ def build(fte, intern, companies, aliases, sample):
         c["offers"] = n if n >= K else None
     ppo = sum(int(r["offers"]) for r in fte if r["source"] == "PPO")
     campus = sum(int(r["offers"]) for r in fte if r["source"] == "On-campus")
-    return {"sample": sample, "updated": "2026-12-10", "k": K,
+    return {"sample": sample, "updated": "2026-12-14", "k": K,
             "fte": stats(fte, "ctc_lpa"), "internship": stats(intern, "stipend_pm"),
             "payBands": bands(expand(fte, "ctc_lpa"), PAY), "stipendBands": bands(expand(intern, "stipend_pm"), STIPEND),
             "branches": by_branch, "timeline": months(fte),
@@ -101,9 +156,14 @@ else:
     fte = list(csv.DictReader(open(src + "fte_offers.csv")))
     intern = list(csv.DictReader(open(src + "internships.csv")))
     companies = json.load(open(os.path.join(ROOT, "design-options/companies.json")))
+    fill_pay(companies, os.path.join(ROOT, "design-options/kevin-pay-filled.csv"))
+    correct_pay(companies, os.path.join(ROOT, "design-options/pay-corrections.json"))
     ns = {}
     code = open(os.path.join(ROOT, "design-options/build-companies.py")).read()
     exec(code[code.index("ALIAS = {"):code.index("SKIP = {")], ns)
+    fill_from_record(companies, fte, intern, ns["ALIAS"], os.path.join(ROOT, "design-options/sheet-updates.json"),
+                     json.load(open(os.path.join(ROOT, "design-options/pay-corrections.json"))))
+    tidy_places(companies)
     data, out = build(fte, intern, companies, ns["ALIAS"], False), "placements.local.json"
 
 json.dump(data, open(os.path.join(ROOT, "src/data", out), "w"), ensure_ascii=False, indent=1)

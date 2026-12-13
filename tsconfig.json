@@ -26,5 +26,6 @@
   },
   "include": [
     "src"
-  ]
+  ],
+  "exclude": ["src/admin/vite.config.ts"]
 }

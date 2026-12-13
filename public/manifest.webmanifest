@@ -1,0 +1,9 @@
+{
+  "name": "VJTI ’27 placements",
+  "short_name": "VJTI ’27",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
